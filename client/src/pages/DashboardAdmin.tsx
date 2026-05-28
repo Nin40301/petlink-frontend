@@ -3,14 +3,14 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { adminAPI, DashboardAdmin, Usuario } from '@/services/api';
+import { adminAPI, DashboardAdmin as DashboardAdminData, Usuario } from '@/services/api';
 import { toast } from 'sonner';
 import { Loader2, Lock, Unlock } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 
 export default function DashboardAdmin() {
   const { usuario } = useAuth();
-  const [dashboard, setDashboard] = useState<DashboardAdmin | null>(null);
+  const [dashboard, setDashboard] = useState<DashboardAdminData | null>(null);
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [loading, setLoading] = useState(true);
   const [bloqueandoUsuario, setBloqueandoUsuario] = useState<string | null>(null);
