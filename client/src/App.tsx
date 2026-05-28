@@ -11,6 +11,8 @@ import Login from "./pages/Login";
 import DashboardCliente from "./pages/DashboardCliente";
 import DashboardPrestador from "./pages/DashboardPrestador";
 import DashboardAdmin from "./pages/DashboardAdmin";
+import Pagamento from "./pages/Pagamento";
+import ServicoDetalhe from "./pages/ServicoDetalhe";
 
 function Router() {
   return (
@@ -38,6 +40,8 @@ function Router() {
           </PrivateRoute>
         )}
       </Route>
+      <Route path={"/pagamento"} component={Pagamento} />
+      <Route path={"/servico/:id"} component={ServicoDetalhe} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
