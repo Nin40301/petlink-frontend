@@ -28,7 +28,8 @@ export default function Login() {
     setLoading(true);
     try {
       const response = await authAPI.login(email, senha, tipo);
-      const { token, usuario } = response.data;
+      const responseData = response.data as any;
+      const { token, usuario } = responseData.data || responseData;
 
       login(usuario, token);
       toast.success('Login realizado com sucesso!');

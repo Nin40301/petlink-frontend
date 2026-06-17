@@ -3,23 +3,22 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { servicosAPI, pedidosAPI, Servico } from '@/services/api';
+import { Badge } from '@/components/ui/badge';
+import { servicosAPI, Servico } from '@/services/api';
 import { toast } from 'sonner';
-import { Loader2, Plus } from 'lucide-react';
+import { Loader2, Search, Tag, ArrowRight, Star } from 'lucide-react';
 import { Layout } from '@/components/Layout';
+
+const CATEGORIAS_FILTRO = ['Todas', 'Banho e Tosa', 'Veterinário', 'Adestramento', 'Passeio', 'Pet Sitter', 'Hotel Pet', 'Transporte', 'Outros'];
 
 export default function Home() {
   const { usuario } = useAuth();
   const [, setLocation] = useLocation();
   const [servicos, setServicos] = useState<Servico[]>([]);
   const [loading, setLoading] = useState(true);
-  const [contratandoServico, setContratandoServico] = useState<string | null>(null);
-  const [descricao, setDescricao] = useState('');
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [servicoSelecionado, setServicoSelecionado] = useState<Servico | null>(null);
+  const [busca, setBusca] = useState('');
+  const [categoriaFiltro, setCategoriaFiltro] = useState('Todas');
 
   useEffect(() => {
     carregarServicos();
@@ -29,7 +28,8 @@ export default function Home() {
     setLoading(true);
     try {
       const response = await servicosAPI.getServicos();
-      setServicos(response.data);
+      const data = (response.data as any)?.data || response.data || [];
+      setServicos(Array.isArray(data) ? data : []);
     } catch (error: any) {
       console.error('Erro ao carregar serviços:', error);
       toast.error('Erro ao carregar serviços');
@@ -38,42 +38,18 @@ export default function Home() {
     }
   };
 
-  const handleContratar = async (servico: Servico) => {
-    if (!usuario) {
-      toast.error('Você precisa estar logado para contratar um serviço');
-      setLocation('/login');
-      return;
-    }
+  const servicosFiltrados = servicos.filter((s) => {
+    const matchBusca =
+      !busca ||
+      (s.titulo || s.nome || '').toLowerCase().includes(busca.toLowerCase()) ||
+      (s.descricao || '').toLowerCase().includes(busca.toLowerCase()) ||
+      (s.prestadorNome || '').toLowerCase().includes(busca.toLowerCase());
 
-    if (usuario.tipo !== 'cliente') {
-      toast.error('Apenas clientes podem contratar serviços');
-      return;
-    }
+    const matchCategoria =
+      categoriaFiltro === 'Todas' || s.categoria === categoriaFiltro;
 
-    setServicoSelecionado(servico);
-    setDialogOpen(true);
-  };
-
-  const handleConfirmarContratacao = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!usuario || !servicoSelecionado) return;
-
-    setContratandoServico(servicoSelecionado.id);
-    try {
-      await pedidosAPI.criarPedido(usuario.id, servicoSelecionado.id, descricao);
-      toast.success('Serviço contratado com sucesso!');
-      setDescricao('');
-      setDialogOpen(false);
-      setServicoSelecionado(null);
-      setLocation('/dashboard/cliente');
-    } catch (error: any) {
-      console.error('Erro ao contratar serviço:', error);
-      toast.error('Erro ao contratar serviço');
-    } finally {
-      setContratandoServico(null);
-    }
-  };
+    return matchBusca && matchCategoria && s.status !== 'inativo';
+  });
 
   if (loading) {
     return (
@@ -90,107 +66,117 @@ export default function Home() {
       <div className="space-y-6">
         {/* Cabeçalho */}
         <div>
-          <h1 className="text-3xl font-bold">Serviços Disponíveis</h1>
+          <h1 className="text-3xl font-bold">Serviços para o seu Pet</h1>
           <p className="text-muted-foreground">
-            Encontre o serviço perfeito para seu pet
+            Encontre profissionais qualificados perto de você
           </p>
         </div>
 
+        {/* Barra de Busca */}
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input
+            className="pl-10"
+            placeholder="Buscar serviço, categoria ou prestador..."
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+          />
+        </div>
+
+        {/* Filtros de Categoria */}
+        <div className="flex flex-wrap gap-2">
+          {CATEGORIAS_FILTRO.map((cat) => (
+            <Button
+              key={cat}
+              size="sm"
+              variant={categoriaFiltro === cat ? 'default' : 'outline'}
+              onClick={() => setCategoriaFiltro(cat)}
+              className="rounded-full"
+            >
+              {cat}
+            </Button>
+          ))}
+        </div>
+
+        {/* Resultado */}
+        <p className="text-sm text-muted-foreground">
+          {servicosFiltrados.length} serviço{servicosFiltrados.length !== 1 ? 's' : ''} encontrado{servicosFiltrados.length !== 1 ? 's' : ''}
+        </p>
+
         {/* Grid de Serviços */}
-        {servicos.length === 0 ? (
+        {servicosFiltrados.length === 0 ? (
           <Card>
-            <CardContent className="pt-6">
-              <p className="text-center text-muted-foreground">
-                Nenhum serviço disponível no momento
-              </p>
+            <CardContent className="pt-6 text-center text-muted-foreground">
+              {busca || categoriaFiltro !== 'Todas'
+                ? 'Nenhum serviço encontrado com esses filtros.'
+                : 'Nenhum serviço disponível no momento.'}
             </CardContent>
           </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {servicos.map((servico) => (
-              <Card key={servico.id} className="flex flex-col hover:shadow-lg transition-shadow">
+            {servicosFiltrados.map((servico) => (
+              <Card
+                key={servico.id}
+                className="flex flex-col hover:shadow-lg transition-shadow cursor-pointer group"
+                onClick={() => setLocation(`/servicos/${servico.id}`)}
+              >
                 <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <CardTitle>{servico.nome}</CardTitle>
-                      <CardDescription>{servico.categoria}</CardDescription>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex-1 min-w-0">
+                      <CardTitle className="text-base truncate group-hover:text-primary transition-colors">
+                        {servico.titulo || servico.nome}
+                      </CardTitle>
+                      <CardDescription className="flex items-center gap-1 mt-1">
+                        <Tag className="w-3 h-3" />
+                        {servico.categoria}
+                      </CardDescription>
                     </div>
                   </div>
+                  {servico.prestadorNome && (
+                    <p className="text-xs text-muted-foreground">por {servico.prestadorNome}</p>
+                  )}
                 </CardHeader>
                 <CardContent className="flex-1 space-y-4">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground line-clamp-3">
                     {servico.descricao}
                   </p>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-primary">
-                      R$ {servico.valor.toFixed(2)}
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-bold text-primary">
+                      R$ {(servico.preco ?? servico.valor ?? 0).toFixed(2)}
                     </span>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="group-hover:bg-primary group-hover:text-white transition-colors"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setLocation(`/servicos/${servico.id}`);
+                      }}
+                    >
+                      Ver detalhes
+                      <ArrowRight className="w-4 h-4 ml-1" />
+                    </Button>
                   </div>
-                  <Dialog open={dialogOpen && servicoSelecionado?.id === servico.id} onOpenChange={setDialogOpen}>
-                    <DialogTrigger asChild>
-                      <Button
-                        className="w-full"
-                        onClick={() => handleContratar(servico)}
-                      >
-                        <Plus className="w-4 h-4 mr-2" />
-                        Contratar
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Contratar {servicoSelecionado?.nome}</DialogTitle>
-                        <DialogDescription>
-                          Preencha os detalhes do serviço
-                        </DialogDescription>
-                      </DialogHeader>
-                      <form onSubmit={handleConfirmarContratacao} className="space-y-4">
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium">Serviço</label>
-                          <Input
-                            value={servicoSelecionado?.nome || ''}
-                            disabled
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium">Valor</label>
-                          <Input
-                            value={`R$ ${servicoSelecionado?.valor.toFixed(2) || '0,00'}`}
-                            disabled
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <label htmlFor="descricao" className="text-sm font-medium">
-                            Descrição (opcional)
-                          </label>
-                          <Textarea
-                            id="descricao"
-                            placeholder="Descreva detalhes do seu pet ou necessidades específicas..."
-                            value={descricao}
-                            onChange={(e) => setDescricao(e.target.value)}
-                            disabled={contratandoServico === servicoSelecionado?.id}
-                            rows={4}
-                          />
-                        </div>
-
-                        <Button
-                          type="submit"
-                          className="w-full"
-                          disabled={contratandoServico === servicoSelecionado?.id}
-                        >
-                          {contratandoServico === servicoSelecionado?.id && (
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                          )}
-                          Confirmar Contratação
-                        </Button>
-                      </form>
-                    </DialogContent>
-                  </Dialog>
                 </CardContent>
               </Card>
             ))}
           </div>
+        )}
+
+        {/* CTA para prestadores */}
+        {usuario?.tipo === 'prestador' && (
+          <Card className="bg-gradient-to-r from-primary/10 to-primary/5 border-primary/20 mt-8">
+            <CardContent className="pt-6 flex items-center justify-between flex-wrap gap-4">
+              <div>
+                <p className="font-semibold">Você é um prestador de serviços?</p>
+                <p className="text-sm text-muted-foreground">Gerencie seus serviços e pedidos no seu painel.</p>
+              </div>
+              <Button onClick={() => setLocation('/dashboard/prestador')}>
+                Ir para meu Painel
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </CardContent>
+          </Card>
         )}
       </div>
     </Layout>
