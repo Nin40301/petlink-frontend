@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { useLocation } from 'wouter';
+import { useLocation, Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -109,6 +109,11 @@ export default function Login() {
                   Entrar como Cliente
                 </Button>
               </form>
+              <div className="text-center">
+                <Link href="/recuperar-senha" className="text-xs text-primary hover:underline">
+                  Esqueci minha senha
+                </Link>
+              </div>
               <p className="text-xs text-muted-foreground text-center">
                 Credencial de teste: ana.souza@email.com / senha123
               </p>
@@ -148,6 +153,11 @@ export default function Login() {
                   Entrar como Prestador
                 </Button>
               </form>
+              <div className="text-center">
+                <Link href="/recuperar-senha" className="text-xs text-primary hover:underline">
+                  Esqueci minha senha
+                </Link>
+              </div>
               <p className="text-xs text-muted-foreground text-center">
                 Credencial de teste: marcos.pet@email.com / senha123
               </p>
@@ -187,6 +197,11 @@ export default function Login() {
                   Entrar como Admin
                 </Button>
               </form>
+              <div className="text-center">
+                <Link href="/recuperar-senha" className="text-xs text-primary hover:underline">
+                  Esqueci minha senha
+                </Link>
+              </div>
               <p className="text-xs text-muted-foreground text-center">
                 Credencial de teste: admin@petlink.com / admin123
               </p>

@@ -60,6 +60,16 @@ export default function DashboardCliente() {
     carregarDados();
   }, [usuario]);
 
+  const fetchSaldo = async () => {
+    if (!usuario) return;
+    try {
+      const carteiraRes = await carteiraAPI.getSaldo(usuario.id);
+      setSaldo(carteiraRes.data.data?.saldo ?? 0);
+    } catch (error: any) {
+      console.error('Erro ao carregar saldo:', error);
+    }
+  };
+
   const carregarDados = async () => {
     if (!usuario) return;
     setLoading(true);
@@ -97,7 +107,8 @@ export default function DashboardCliente() {
       toast.success('Saldo adicionado com sucesso!');
       setValor('');
       setDialogSaldoOpen(false);
-      await carregarDados();
+      // Atualizar apenas o saldo
+      await fetchSaldo();
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Erro ao adicionar saldo');
     } finally {

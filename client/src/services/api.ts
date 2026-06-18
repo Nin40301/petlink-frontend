@@ -1,6 +1,6 @@
 import axios, { AxiosInstance, AxiosError } from 'axios';
 
-const API_URL = 'http://localhost:3001/api';
+const API_URL = '/api';
 
 const api: AxiosInstance = axios.create({
   baseURL: API_URL,
@@ -152,6 +152,10 @@ export const authAPI = {
     api.post<{ success: boolean; data: LoginResponse }>('/auth/login', { email, senha, tipo }),
   registro: (nome: string, email: string, senha: string, tipo: 'cliente' | 'prestador', telefone?: string) =>
     api.post('/usuarios', { nome, email, senha, tipo, telefone }),
+  recuperarSenha: (email: string) =>
+    api.post('/auth/recuperar-senha', { email }),
+  redefinirSenha: (token: string, novaSenha: string) =>
+    api.post('/auth/redefinir-senha', { token, novaSenha }),
 };
 
 // =============================================

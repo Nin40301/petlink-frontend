@@ -8,6 +8,8 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { PrivateRoute } from "./components/PrivateRoute";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
+import RecuperarSenha from "./pages/RecuperarSenha";
+import RedefinirSenha from "./pages/RedefinirSenha";
 import DashboardCliente from "./pages/DashboardCliente";
 import DashboardPrestador from "./pages/DashboardPrestador";
 import DashboardAdmin from "./pages/DashboardAdmin";
@@ -19,6 +21,8 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/login"} component={Login} />
+      <Route path={"/recuperar-senha"} component={RecuperarSenha} />
+      <Route path={"/redefinir-senha"} component={RedefinirSenha} />
       <Route path={"/dashboard/cliente"}>
         {() => (
           <PrivateRoute requiredType="cliente">
