@@ -2,6 +2,12 @@
 
 Frontend completo da plataforma PetLink, desenvolvido em **React 19 + TypeScript + Vite + Tailwind CSS** para a disciplina de Desenvolvimento Web.
 
+## 👨‍💻 Desenvolvedor
+
+| Nome | Matrícula |
+| :--- | :--- |
+| Miguel Luis Ferreira de Paula | UC24102939 |
+
 ## 📋 Visão Geral
 
 Este é o frontend da plataforma PetLink, um sistema de marketplace para serviços de pets. O projeto inclui autenticação, dashboards específicos para cada tipo de usuário (cliente, prestador, admin) e gerenciamento completo de serviços e pagamentos.

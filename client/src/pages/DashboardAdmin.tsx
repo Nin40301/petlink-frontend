@@ -155,108 +155,61 @@ export default function DashboardAdmin() {
 
   return (
     <Layout>
-      <div className="space-y-6">
-        {/* Cabeçalho */}
-        <div>
-          <h1 className="text-3xl font-bold">Painel Administrativo</h1>
-          <p className="text-muted-foreground">Bem-vindo, {usuario?.nome}!</p>
+      <div className="space-y-12">
+        {/* Welcome Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-8 rounded-[2rem] border-2 border-gray-50 shadow-sm">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 bg-[#1A202C] rounded-full flex items-center justify-center text-white text-2xl font-bold">
+              A
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold text-[#1A202C]">Painel Administrativo 🛠️</h1>
+              <p className="text-gray-500">Controle total da plataforma PetLink.</p>
+            </div>
+          </div>
         </div>
 
-        {/* Cards de Estatísticas */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                <Users className="w-3 h-3" /> Usuários
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold">{dashboard?.totalUsuarios ?? 0}</p>
-            </CardContent>
+        {/* Stats Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-4 bg-white shadow-sm">
+            <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Usuários</p>
+            <p className="text-3xl font-black text-[#1A202C]">{dashboard?.totalUsuarios ?? 0}</p>
           </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                <Users className="w-3 h-3" /> Clientes
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-blue-600">{dashboard?.totalClientes ?? 0}</p>
-            </CardContent>
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-4 bg-white shadow-sm">
+            <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Clientes</p>
+            <p className="text-3xl font-black text-blue-600">{dashboard?.totalClientes ?? 0}</p>
           </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                <Users className="w-3 h-3" /> Prestadores
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-green-600">{dashboard?.totalPrestadores ?? 0}</p>
-            </CardContent>
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-4 bg-white shadow-sm">
+            <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Prestadores</p>
+            <p className="text-3xl font-black text-green-600">{dashboard?.totalPrestadores ?? 0}</p>
           </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                <ShoppingBag className="w-3 h-3" /> Pedidos
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-purple-600">{dashboard?.totalPedidos ?? 0}</p>
-            </CardContent>
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-4 bg-white shadow-sm">
+            <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Pedidos</p>
+            <p className="text-3xl font-black text-purple-600">{dashboard?.totalPedidos ?? 0}</p>
           </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                <TrendingUp className="w-3 h-3" /> Receita Mês
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-orange-600">
-                R$ {(dashboard?.lucroMes ?? dashboard?.receita ?? 0).toFixed(2)}
-              </p>
-            </CardContent>
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-4 bg-white shadow-sm">
+            <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Receita Mês</p>
+            <p className="text-3xl font-black text-[#F28020]">R$ {(dashboard?.lucroMes ?? dashboard?.receita ?? 0).toFixed(2)}</p>
           </Card>
-
-          <Card className={resgatesPendentes.length > 0 ? 'border-yellow-400' : ''}>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                <Clock className="w-3 h-3" /> Saques Pendentes
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className={`text-2xl font-bold ${resgatesPendentes.length > 0 ? 'text-yellow-600' : 'text-gray-600'}`}>
-                {resgatesPendentes.length}
-              </p>
-            </CardContent>
+          <Card className={`border-2 rounded-[2rem] p-4 bg-white shadow-sm ${resgatesPendentes.length > 0 ? 'border-yellow-400 bg-yellow-50' : 'border-gray-50'}`}>
+            <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Saques</p>
+            <p className={`text-3xl font-black ${resgatesPendentes.length > 0 ? 'text-yellow-600' : 'text-gray-600'}`}>{resgatesPendentes.length}</p>
           </Card>
         </div>
 
         {/* Abas de Gestão */}
-        <Tabs defaultValue="resgates">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="resgates">
-              <DollarSign className="w-4 h-4 mr-1" />
-              Saques
-              {resgatesPendentes.length > 0 && (
-                <Badge variant="destructive" className="ml-1 px-1 py-0 text-xs">
-                  {resgatesPendentes.length}
-                </Badge>
-              )}
+        <Tabs defaultValue="resgates" className="w-full">
+          <TabsList className="flex justify-start gap-8 bg-transparent border-b border-gray-100 rounded-none h-auto p-0 mb-8">
+            <TabsTrigger value="resgates" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
+              Saques {resgatesPendentes.length > 0 && `(${resgatesPendentes.length})`}
             </TabsTrigger>
-            <TabsTrigger value="usuarios">
-              <Users className="w-4 h-4 mr-1" />
+            <TabsTrigger value="usuarios" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
               Usuários
             </TabsTrigger>
-            <TabsTrigger value="servicos">
-              <List className="w-4 h-4 mr-1" />
+            <TabsTrigger value="servicos" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
               Serviços
             </TabsTrigger>
-            <TabsTrigger value="pedidos">
-              <Package className="w-4 h-4 mr-1" />
+            <TabsTrigger value="pedidos" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
               Pedidos
             </TabsTrigger>
           </TabsList>

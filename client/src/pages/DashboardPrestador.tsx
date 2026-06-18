@@ -252,79 +252,77 @@ export default function DashboardPrestador() {
 
   return (
     <Layout>
-      <div className="space-y-6">
-        {/* Cabeçalho */}
-        <div className="flex items-start justify-between flex-wrap gap-4">
-          <div>
-            <h1 className="text-3xl font-bold">Painel do Prestador</h1>
-            <p className="text-muted-foreground">Bem-vindo, {usuario?.nome}!</p>
+      <div className="space-y-12">
+        {/* Welcome Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-8 rounded-[2rem] border-2 border-gray-50 shadow-sm">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 bg-[#F28020] rounded-full flex items-center justify-center text-white text-2xl font-bold">
+              {usuario?.nome?.charAt(0)}
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold text-[#1A202C]">Painel do Prestador 👋</h1>
+              <p className="text-gray-500">Gerencie seus serviços e acompanhe seus ganhos.</p>
+            </div>
           </div>
-          <Button onClick={abrirDialogNovoServico}>
-            <Plus className="w-4 h-4 mr-2" />
-            Novo Serviço
+          
+          <Button onClick={abrirDialogNovoServico} className="bg-[#F28020] hover:bg-[#D96D10] text-white rounded-full h-14 px-8 font-bold shadow-lg shadow-orange-200">
+            <Plus className="w-5 h-5 mr-2" />
+            NOVO SERVIÇO
           </Button>
         </div>
 
-        {/* Cards de Resumo */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-green-900 flex items-center gap-2">
-                <TrendingUp className="w-4 h-4" />
-                Ganhos do Mês
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-green-600">
-                R$ {(ganhos?.totalGanhoMes ?? 0).toFixed(2)}
-              </p>
-              <p className="text-xs text-green-700 mt-1">{ganhos?.quantidadeServicos ?? 0} serviços concluídos</p>
-            </CardContent>
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-6 bg-white shadow-sm">
+            <div className="flex flex-col gap-4">
+              <div className="bg-green-100 p-3 rounded-2xl w-fit text-green-600">
+                <TrendingUp className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-400 font-bold uppercase tracking-wider">Ganhos do Mês</p>
+                <p className="text-3xl font-black text-[#1A202C]">R$ {(ganhos?.totalGanhoMes ?? 0).toFixed(2)}</p>
+              </div>
+            </div>
           </Card>
 
-          <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-blue-900 flex items-center gap-2">
-                <Wallet className="w-4 h-4" />
-                Saldo na Carteira
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-blue-600">
-                R$ {(ganhos?.saldoCarteira ?? 0).toFixed(2)}
-              </p>
-              <p className="text-xs text-blue-700 mt-1">Disponível para saque</p>
-            </CardContent>
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-6 bg-white shadow-sm">
+            <div className="flex flex-col gap-4">
+              <div className="bg-blue-100 p-3 rounded-2xl w-fit text-blue-600">
+                <Wallet className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-400 font-bold uppercase tracking-wider">Saldo na Carteira</p>
+                <p className="text-3xl font-black text-[#1A202C]">R$ {(ganhos?.saldoCarteira ?? 0).toFixed(2)}</p>
+              </div>
+            </div>
           </Card>
 
-          <Card className="bg-gradient-to-br from-yellow-50 to-amber-50 border-yellow-200">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-yellow-900 flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                Pedidos Pendentes
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-yellow-600">
-                {ganhos?.pedidosPendentes?.length ?? pedidos.filter(p => p.status === 'pendente').length}
-              </p>
-              <p className="text-xs text-yellow-700 mt-1">Aguardando sua aceitação</p>
-            </CardContent>
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-6 bg-white shadow-sm">
+            <div className="flex flex-col gap-4">
+              <div className="bg-yellow-100 p-3 rounded-2xl w-fit text-yellow-600">
+                <Clock className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-400 font-bold uppercase tracking-wider">Pedidos Pendentes</p>
+                <p className="text-3xl font-black text-[#1A202C]">
+                  {ganhos?.pedidosPendentes?.length ?? pedidos.filter(p => p.status === 'pendente').length}
+                </p>
+              </div>
+            </div>
           </Card>
 
-          <Card className="bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-purple-900 flex items-center gap-2">
-                <Star className="w-4 h-4" />
-                Avaliação Média
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-purple-600">
-                {ganhos?.mediaAvaliacoes?.toFixed(1) ?? '—'}
-              </p>
-              <p className="text-xs text-purple-700 mt-1">{ganhos?.totalAvaliacoes ?? 0} avaliações</p>
-            </CardContent>
+          <Card className="border-2 border-gray-50 rounded-[2rem] p-6 bg-white shadow-sm">
+            <div className="flex flex-col gap-4">
+              <div className="bg-purple-100 p-3 rounded-2xl w-fit text-purple-600">
+                <Star className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-400 font-bold uppercase tracking-wider">Avaliação Média</p>
+                <p className="text-3xl font-black text-[#1A202C]">
+                  {ganhos?.mediaAvaliacoes?.toFixed(1) ?? '—'}
+                </p>
+              </div>
+            </div>
           </Card>
         </div>
 
@@ -380,19 +378,16 @@ export default function DashboardPrestador() {
         </div>
 
         {/* Abas Principais */}
-        <Tabs defaultValue="pedidos">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="pedidos">
-              <Package className="w-4 h-4 mr-2" />
+        <Tabs defaultValue="pedidos" className="w-full">
+          <TabsList className="flex justify-start gap-8 bg-transparent border-b border-gray-100 rounded-none h-auto p-0 mb-8">
+            <TabsTrigger value="pedidos" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
               Pedidos ({pedidos.length})
             </TabsTrigger>
-            <TabsTrigger value="servicos">
-              <List className="w-4 h-4 mr-2" />
+            <TabsTrigger value="servicos" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
               Meus Serviços ({servicos.length})
             </TabsTrigger>
-            <TabsTrigger value="extrato">
-              <Wallet className="w-4 h-4 mr-2" />
-              Extrato
+            <TabsTrigger value="extrato" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
+              Extrato Financeiro
             </TabsTrigger>
           </TabsList>
 

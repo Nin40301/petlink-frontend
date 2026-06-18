@@ -47,6 +47,8 @@ function Router() {
       <Route path={"/pagamento"} component={Pagamento} />
       <Route path={"/servicos/:id"} component={ServicoDetalhe} />
       <Route path={"/servico/:id"} component={ServicoDetalhe} />
+      <Route path={"/prestadores"} component={Home} />
+      <Route path={"/como-funciona"} component={Home} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

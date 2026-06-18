@@ -84,47 +84,49 @@ export default function Pagamento() {
 
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold">Pagamento</h1>
-          <p className="text-muted-foreground">Adicione saldo à sua carteira</p>
+      <div className="max-w-3xl mx-auto space-y-12 py-8">
+        <div className="text-center space-y-4">
+          <h1 className="text-5xl font-black text-[#1A202C]">Finalizar Pagamento</h1>
+          <p className="text-gray-500 text-lg">Adicione saldo à sua carteira de forma rápida e segura.</p>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Escolha o método de pagamento</CardTitle>
-            <CardDescription>
-              Selecione PIX ou Cartão de Crédito
+        <Card className="border-2 border-gray-100 rounded-[3rem] p-10 shadow-2xl shadow-gray-100 bg-white">
+          <CardHeader className="px-0 pt-0 pb-8 border-b border-gray-100 mb-8">
+            <CardTitle className="text-2xl font-bold text-[#1A202C]">Método de Pagamento</CardTitle>
+            <CardDescription className="text-base">
+              Escolha como deseja pagar para adicionar o saldo.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Valor */}
-            <div className="space-y-2">
-              <label htmlFor="valor" className="text-sm font-medium">
-                Valor (R$)
+            <div className="space-y-4 mb-10">
+              <label htmlFor="valor" className="text-xs text-gray-400 font-bold uppercase tracking-widest">
+                VALOR PARA RECARGA (R$)
               </label>
-              <Input
-                id="valor"
-                type="number"
-                placeholder="0.00"
-                step="0.01"
-                min="0"
-                value={valorPagamento}
-                onChange={(e) => setValorPagamento(e.target.value)}
-                disabled={processando}
-              />
+              <div className="relative">
+                <span className="absolute left-6 top-1/2 -translate-y-1/2 text-2xl font-bold text-[#F28020]">R$</span>
+                <Input
+                  id="valor"
+                  type="number"
+                  placeholder="0.00"
+                  className="h-20 pl-16 text-4xl font-black text-[#1A202C] border-2 border-gray-100 rounded-[1.5rem] focus-visible:ring-[#F28020] focus-visible:border-[#F28020]"
+                  value={valorPagamento}
+                  onChange={(e) => setValorPagamento(e.target.value)}
+                  disabled={processando}
+                />
+              </div>
             </div>
 
             {/* Métodos de Pagamento */}
             <Tabs value={metodo} onValueChange={(v) => setMetodo(v as any)} className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="pix">
-                  <QrCode className="w-4 h-4 mr-2" />
+              <TabsList className="grid w-full grid-cols-2 gap-4 bg-gray-50 p-2 rounded-[1.5rem] h-20">
+                <TabsTrigger value="pix" className="rounded-2xl data-[state=active]:bg-white data-[state=active]:text-[#F28020] data-[state=active]:shadow-sm font-bold text-lg">
+                  <QrCode className="w-6 h-6 mr-2" />
                   PIX
                 </TabsTrigger>
-                <TabsTrigger value="cartao">
-                  <CreditCard className="w-4 h-4 mr-2" />
-                  Cartão
+                <TabsTrigger value="cartao" className="rounded-2xl data-[state=active]:bg-white data-[state=active]:text-[#F28020] data-[state=active]:shadow-sm font-bold text-lg">
+                  <CreditCard className="w-6 h-6 mr-2" />
+                  CARTÃO
                 </TabsTrigger>
               </TabsList>
 
@@ -150,11 +152,10 @@ export default function Pagamento() {
                 <Button
                   onClick={handlePagamentoPIX}
                   disabled={processando}
-                  className="w-full"
-                  size="lg"
+                  className="w-full bg-[#F28020] hover:bg-[#D96D10] text-white rounded-full h-16 text-xl font-black shadow-lg shadow-orange-200 uppercase tracking-widest mt-6"
                 >
                   {processando && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                  Confirmar Pagamento PIX
+                  CONFIRMAR PAGAMENTO
                 </Button>
               </TabsContent>
 
@@ -207,11 +208,10 @@ export default function Pagamento() {
                 <Button
                   onClick={handlePagamentoCartao}
                   disabled={processando}
-                  className="w-full"
-                  size="lg"
+                  className="w-full bg-[#F28020] hover:bg-[#D96D10] text-white rounded-full h-16 text-xl font-black shadow-lg shadow-orange-200 uppercase tracking-widest mt-6"
                 >
                   {processando && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                  Confirmar Pagamento com Cartão
+                  CONFIRMAR PAGAMENTO
                 </Button>
               </TabsContent>
             </Tabs>

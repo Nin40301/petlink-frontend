@@ -63,39 +63,84 @@ export default function Home() {
 
   return (
     <Layout>
-      <div className="space-y-6">
-        {/* Cabeçalho */}
-        <div>
-          <h1 className="text-3xl font-bold">Serviços para o seu Pet</h1>
-          <p className="text-muted-foreground">
-            Encontre profissionais qualificados perto de você
-          </p>
-        </div>
+      <div className="space-y-16 -mt-8">
+        {/* Hero Section */}
+        <section className="bg-[#F28020] rounded-[2rem] overflow-hidden min-h-[500px] flex items-center relative">
+          <div className="container grid grid-cols-1 md:grid-cols-2 gap-8 py-12 relative z-10">
+            <div className="flex flex-col justify-center text-white space-y-6">
+              <div className="bg-white/20 self-start px-4 py-1 rounded-full text-xs font-medium flex items-center gap-2">
+                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                +4.872 serviços realizados hoje
+              </div>
+              <h1 className="text-5xl md:text-6xl font-bold leading-tight">
+                Seu pet merece o melhor cuidado
+              </h1>
+              <p className="text-lg text-white/90 max-w-md">
+                Conectamos donos de pets a prestadores de confiança em segundos. <strong>Passeio, banho, hospedagem e adestramento.</strong>
+              </p>
+              <div className="flex flex-wrap gap-4 pt-4">
+                <Button className="bg-white text-[#F28020] hover:bg-gray-100 rounded-full px-8 h-12 text-lg font-bold shadow-lg">
+                  Contratar agora
+                </Button>
+                <Button variant="outline" className="border-white text-white hover:bg-white/10 rounded-full px-8 h-12 text-lg font-medium">
+                  Ver os {servicos.length} serviços
+                </Button>
+              </div>
+              <p className="text-sm text-white/80">
+                Mais de <strong>12.459</strong> donos de pets já confiam na Petlink
+              </p>
+            </div>
+            <div className="hidden md:flex justify-center items-center">
+              <img 
+                src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=2069&auto=format&fit=crop" 
+                alt="Happy Dog" 
+                className="w-full max-w-md h-auto rounded-3xl shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500"
+              />
+            </div>
+          </div>
+          {/* Abstract circles for design */}
+          <div className="absolute top-[-10%] right-[-5%] w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-[-10%] left-[20%] w-48 h-48 bg-orange-400/20 rounded-full blur-2xl"></div>
+        </section>
 
-        {/* Barra de Busca */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            className="pl-10"
-            placeholder="Buscar serviço, categoria ou prestador..."
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-          />
-        </div>
+        <div className="space-y-12">
+          {/* Título da Seção */}
+          <div className="text-center space-y-4">
+            <h2 className="text-4xl font-bold text-[#1A202C]">Apenas {servicos.length} serviços. Milhares de pets felizes.</h2>
+            <p className="text-gray-500 text-lg">Escolha o que seu pet precisa e nós cuidamos do resto.</p>
+          </div>
 
-        {/* Filtros de Categoria */}
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIAS_FILTRO.map((cat) => (
-            <Button
-              key={cat}
-              size="sm"
-              variant={categoriaFiltro === cat ? 'default' : 'outline'}
-              onClick={() => setCategoriaFiltro(cat)}
-              className="rounded-full"
-            >
-              {cat}
-            </Button>
-          ))}
+          {/* Barra de Busca e Filtros */}
+        <div className="space-y-8 bg-white p-10 rounded-[3rem] shadow-xl shadow-gray-100 border-2 border-gray-50">
+          <div className="relative">
+            <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-300" />
+            <Input
+              className="pl-16 h-16 text-lg border-2 border-gray-100 rounded-full focus-visible:ring-[#F28020] focus-visible:border-[#F28020] bg-gray-50/50"
+              placeholder="O que seu pet precisa hoje?"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+            />
+          </div>
+
+          <div className="space-y-4">
+            <p className="text-xs text-gray-400 font-bold uppercase tracking-widest ml-4">Categorias Populares</p>
+            <div className="flex flex-wrap gap-3">
+              {CATEGORIAS_FILTRO.map((cat) => (
+                <Button
+                  key={cat}
+                  variant="ghost"
+                  onClick={() => setCategoriaFiltro(cat)}
+                  className={`rounded-full px-8 h-12 text-sm font-bold transition-all ${
+                    categoriaFiltro === cat 
+                      ? 'bg-[#F28020] text-white hover:bg-[#D96D10] shadow-lg shadow-orange-100' 
+                      : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
+                  }`}
+                >
+                  {cat}
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Resultado */}
@@ -117,44 +162,53 @@ export default function Home() {
             {servicosFiltrados.map((servico) => (
               <Card
                 key={servico.id}
-                className="flex flex-col hover:shadow-lg transition-shadow cursor-pointer group"
+                className="flex flex-col border-2 border-gray-100 hover:border-[#F28020] rounded-[2rem] overflow-hidden transition-all duration-300 hover:shadow-xl group"
                 onClick={() => setLocation(`/servicos/${servico.id}`)}
               >
-                <CardHeader>
+                <div className="h-48 bg-gray-100 relative overflow-hidden">
+                  <img 
+                    src={`https://images.unsplash.com/photo-${servico.categoria === 'Banho e Tosa' ? '1516734212186-a967f81ad0d7' : servico.categoria === 'Passeio' ? '1534361960057-19889db9621e' : '1548199973-03cce0bbc87b'}?q=80&w=800&auto=format&fit=crop`}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    alt={servico.titulo}
+                  />
+                  <Badge className="absolute top-4 left-4 bg-white text-[#F28020] hover:bg-white rounded-full">
+                    {servico.categoria}
+                  </Badge>
+                </div>
+                <CardHeader className="pt-6">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex-1 min-w-0">
-                      <CardTitle className="text-base truncate group-hover:text-primary transition-colors">
-                        {servico.titulo || servico.nome}
-                      </CardTitle>
-                      <CardDescription className="flex items-center gap-1 mt-1">
-                        <Tag className="w-3 h-3" />
-                        {servico.categoria}
-                      </CardDescription>
-                    </div>
+                    <CardTitle className="text-xl font-bold text-[#1A202C]">
+                      {servico.titulo || servico.nome}
+                    </CardTitle>
                   </div>
-                  {servico.prestadorNome && (
-                    <p className="text-xs text-muted-foreground">por {servico.prestadorNome}</p>
-                  )}
+                  <div className="flex items-center gap-1 text-yellow-500">
+                    <Star className="w-4 h-4 fill-current" />
+                    <Star className="w-4 h-4 fill-current" />
+                    <Star className="w-4 h-4 fill-current" />
+                    <Star className="w-4 h-4 fill-current" />
+                    <Star className="w-4 h-4 fill-current" />
+                    <span className="text-xs text-gray-400 ml-1">(24 avaliações)</span>
+                  </div>
                 </CardHeader>
-                <CardContent className="flex-1 space-y-4">
-                  <p className="text-sm text-muted-foreground line-clamp-3">
+                <CardContent className="flex-1 space-y-6">
+                  <p className="text-gray-500 text-sm line-clamp-2">
                     {servico.descricao}
                   </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-primary">
-                      R$ {(servico.preco ?? servico.valor ?? 0).toFixed(2)}
-                    </span>
+                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                    <div className="flex flex-col">
+                      <span className="text-xs text-gray-400 uppercase font-bold tracking-wider">A partir de</span>
+                      <span className="text-2xl font-black text-[#F28020]">
+                        R$ {(servico.preco ?? servico.valor ?? 0).toFixed(2)}
+                      </span>
+                    </div>
                     <Button
-                      size="sm"
-                      variant="ghost"
-                      className="group-hover:bg-primary group-hover:text-white transition-colors"
+                      className="bg-[#F28020] hover:bg-[#D96D10] text-white rounded-full font-bold px-6 h-10 uppercase text-xs tracking-widest"
                       onClick={(e) => {
                         e.stopPropagation();
                         setLocation(`/servicos/${servico.id}`);
                       }}
                     >
-                      Ver detalhes
-                      <ArrowRight className="w-4 h-4 ml-1" />
+                      CONTRATAR
                     </Button>
                   </div>
                 </CardContent>
@@ -178,6 +232,7 @@ export default function Home() {
             </CardContent>
           </Card>
         )}
+        </div>
       </div>
     </Layout>
   );

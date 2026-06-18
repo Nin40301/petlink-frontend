@@ -84,81 +84,85 @@ export default function RedefinirSenha() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="text-4xl mb-4">🔐</div>
-          <CardTitle className="text-2xl">Redefinir Senha</CardTitle>
-          <CardDescription>
-            Digite sua nova senha
-          </CardDescription>
-        </CardHeader>
+    <div className="min-h-screen flex items-center justify-center bg-[#FDF7F2] p-6">
+      <div className="w-full max-w-[500px] bg-white rounded-[3rem] p-12 shadow-2xl shadow-orange-100 border-2 border-orange-50">
+        <div className="text-center space-y-4 mb-10">
+          <div className="w-20 h-20 bg-[#F28020]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span className="text-4xl">🔐</span>
+          </div>
+          <h1 className="text-4xl font-black text-[#1A202C]">Nova Senha</h1>
+          <p className="text-gray-500 text-lg">
+            Crie uma senha forte e segura para sua conta.
+          </p>
+        </div>
 
-        <CardContent>
-          {!redefinido ? (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <label htmlFor="nova-senha" className="text-sm font-medium">
-                  Nova Senha
-                </label>
-                <div className="relative">
-                  <Input
-                    id="nova-senha"
-                    type={mostrarSenha ? 'text' : 'password'}
-                    placeholder="••••••••"
-                    value={novaSenha}
-                    onChange={(e) => setNovaSenha(e.target.value)}
-                    disabled={loading}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMostrarSenha(!mostrarSenha)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  >
-                    {mostrarSenha ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="confirmar-senha" className="text-sm font-medium">
-                  Confirmar Senha
-                </label>
+        {!redefinido ? (
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-4">
+              <label htmlFor="nova-senha" className="text-xs text-gray-400 font-bold uppercase tracking-widest ml-1">
+                NOVA SENHA
+              </label>
+              <div className="relative">
                 <Input
-                  id="confirmar-senha"
+                  id="nova-senha"
                   type={mostrarSenha ? 'text' : 'password'}
                   placeholder="••••••••"
-                  value={confirmarSenha}
-                  onChange={(e) => setConfirmarSenha(e.target.value)}
+                  className="h-16 px-6 bg-gray-50 border-2 border-gray-100 rounded-2xl text-lg focus-visible:ring-[#F28020] focus-visible:border-[#F28020]"
+                  value={novaSenha}
+                  onChange={(e) => setNovaSenha(e.target.value)}
                   disabled={loading}
                 />
+                <button
+                  type="button"
+                  onClick={() => setMostrarSenha(!mostrarSenha)}
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#F28020]"
+                >
+                  {mostrarSenha ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
               </div>
+            </div>
 
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                Redefinir Senha
-              </Button>
-            </form>
-          ) : (
-            <div className="space-y-4 text-center">
-              <div className="text-green-600 text-lg">✓</div>
-              <p className="text-sm text-muted-foreground">
-                Sua senha foi redefinida com sucesso!
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Redirecionando para login...
+            <div className="space-y-4">
+              <label htmlFor="confirmar-senha" className="text-xs text-gray-400 font-bold uppercase tracking-widest ml-1">
+                CONFIRMAR NOVA SENHA
+              </label>
+              <Input
+                id="confirmar-senha"
+                type={mostrarSenha ? 'text' : 'password'}
+                placeholder="••••••••"
+                className="h-16 px-6 bg-gray-50 border-2 border-gray-100 rounded-2xl text-lg focus-visible:ring-[#F28020] focus-visible:border-[#F28020]"
+                value={confirmarSenha}
+                onChange={(e) => setConfirmarSenha(e.target.value)}
+                disabled={loading}
+              />
+            </div>
+
+            <Button type="submit" className="w-full bg-[#F28020] hover:bg-[#D96D10] text-white rounded-full h-16 text-xl font-black shadow-lg shadow-orange-200 uppercase tracking-widest" disabled={loading}>
+              {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              REDEFINIR SENHA
+            </Button>
+          </form>
+        ) : (
+          <div className="space-y-6 text-center py-4">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto text-green-600">
+              <span className="text-3xl font-bold">✓</span>
+            </div>
+            <div className="space-y-2">
+              <p className="text-xl font-bold text-[#1A202C]">Senha alterada!</p>
+              <p className="text-gray-500">
+                Sua senha foi redefinida com sucesso. Redirecionando para o login...
               </p>
             </div>
-          )}
-
-          <div className="mt-6 pt-6 border-t">
-            <Link href="/login" className="flex items-center justify-center text-sm text-primary hover:underline">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Voltar para Login
-            </Link>
           </div>
-        </CardContent>
-      </Card>
+        )}
+
+        <div className="mt-10 pt-10 border-t border-gray-100">
+          <Link href="/login" className="flex items-center justify-center text-[#F28020] font-bold hover:underline">
+            <ArrowLeft className="w-5 h-5 mr-2" />
+            VOLTAR PARA LOGIN
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

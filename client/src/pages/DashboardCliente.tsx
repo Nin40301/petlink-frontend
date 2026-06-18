@@ -169,40 +169,37 @@ export default function DashboardCliente() {
 
   return (
     <Layout>
-      <div className="space-y-6">
-        {/* Cabeçalho */}
-        <div className="flex items-start justify-between flex-wrap gap-4">
-          <div>
-            <h1 className="text-3xl font-bold">Meu Painel</h1>
-            <p className="text-muted-foreground">Bem-vindo, {usuario?.nome}!</p>
+      <div className="space-y-12">
+        {/* Welcome Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-8 rounded-[2rem] border-2 border-gray-50 shadow-sm">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 bg-[#F28020] rounded-full flex items-center justify-center text-white text-2xl font-bold">
+              {usuario?.nome?.charAt(0)}
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold text-[#1A202C]">Olá, {usuario?.nome}! 👋</h1>
+              <p className="text-gray-500">Que bom ter você e seu pet de volta.</p>
+            </div>
           </div>
-          <Button onClick={() => setLocation('/home')}>
-            <Plus className="w-4 h-4 mr-2" />
-            Contratar Serviço
-          </Button>
-        </div>
-
-        {/* Saldo */}
-        <Card className="bg-gradient-to-r from-primary/10 to-primary/5 border-primary/20">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Wallet className="w-5 h-5" />
-              Saldo da Carteira
-            </CardTitle>
-            <CardDescription>Disponível para contratar serviços</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-end justify-between flex-wrap gap-4">
-              <p className="text-4xl font-bold text-primary">
-                R$ {saldo.toFixed(2)}
-              </p>
-              <Dialog open={dialogSaldoOpen} onOpenChange={setDialogSaldoOpen}>
-                <DialogTrigger asChild>
-                  <Button>
-                    <Plus className="w-4 h-4 mr-2" />
-                    Adicionar Saldo
-                  </Button>
-                </DialogTrigger>
+          
+          <div className="flex flex-col md:flex-row items-center gap-4">
+            <div className="bg-[#F28020]/10 p-4 rounded-2xl flex items-center gap-4 border border-[#F28020]/20">
+              <div className="bg-[#F28020] p-2 rounded-xl text-white">
+                <Wallet className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-xs text-[#F28020] font-bold uppercase tracking-wider">Saldo Disponível</p>
+                <p className="text-2xl font-black text-[#1A202C]">R$ {saldo.toFixed(2)}</p>
+              </div>
+            </div>
+            
+            <Dialog open={dialogSaldoOpen} onOpenChange={setDialogSaldoOpen}>
+              <DialogTrigger asChild>
+                <Button className="bg-[#F28020] hover:bg-[#D96D10] text-white rounded-full h-14 px-8 font-bold shadow-lg shadow-orange-200">
+                  <Plus className="w-5 h-5 mr-2" />
+                  ADICIONAR SALDO
+                </Button>
+              </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>Adicionar Saldo</DialogTitle>
@@ -264,23 +261,19 @@ export default function DashboardCliente() {
                 </DialogContent>
               </Dialog>
             </div>
-          </CardContent>
-        </Card>
+        </div>
 
         {/* Abas */}
-        <Tabs defaultValue="ativos">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="ativos">
-              <Package className="w-4 h-4 mr-2" />
-              Em Andamento ({pedidosAtivos.length})
+        <Tabs defaultValue="ativos" className="w-full">
+          <TabsList className="flex justify-start gap-8 bg-transparent border-b border-gray-100 rounded-none h-auto p-0 mb-8">
+            <TabsTrigger value="ativos" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
+              Pedidos Ativos ({pedidosAtivos.length})
             </TabsTrigger>
-            <TabsTrigger value="historico">
-              <CheckCircle className="w-4 h-4 mr-2" />
+            <TabsTrigger value="historico" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
               Histórico ({pedidosConcluidos.length})
             </TabsTrigger>
-            <TabsTrigger value="extrato">
-              <Wallet className="w-4 h-4 mr-2" />
-              Extrato
+            <TabsTrigger value="extrato" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-4 data-[state=active]:border-[#F28020] rounded-none px-0 pb-4 text-gray-500 data-[state=active]:text-[#1A202C] font-bold text-lg">
+              Extrato Financeiro
             </TabsTrigger>
           </TabsList>
 

@@ -43,57 +43,61 @@ export default function RecuperarSenha() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="text-4xl mb-4">🔑</div>
-          <CardTitle className="text-2xl">Recuperar Senha</CardTitle>
-          <CardDescription>
-            Digite seu email para receber um link de recuperação
-          </CardDescription>
-        </CardHeader>
+    <div className="min-h-screen flex items-center justify-center bg-[#FDF7F2] p-6">
+      <div className="w-full max-w-[500px] bg-white rounded-[3rem] p-12 shadow-2xl shadow-orange-100 border-2 border-orange-50">
+        <div className="text-center space-y-4 mb-10">
+          <div className="w-20 h-20 bg-[#F28020]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span className="text-4xl">🔑</span>
+          </div>
+          <h1 className="text-4xl font-black text-[#1A202C]">Recuperar Senha</h1>
+          <p className="text-gray-500 text-lg">
+            Digite seu e-mail e enviaremos as instruções para você.
+          </p>
+        </div>
 
-        <CardContent>
-          {!enviado ? (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium">
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="seu.email@exemplo.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  disabled={loading}
-                />
-              </div>
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                Enviar Link
-              </Button>
-            </form>
-          ) : (
-            <div className="space-y-4 text-center">
-              <div className="text-green-600 text-lg">✓</div>
-              <p className="text-sm text-muted-foreground">
-                Se o email <strong>{email}</strong> estiver registrado, você receberá um link de recuperação.
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Verifique sua caixa de entrada e a pasta de spam.
+        {!enviado ? (
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <div className="space-y-4">
+              <label htmlFor="email" className="text-xs text-gray-400 font-bold uppercase tracking-widest ml-1">
+                E-MAIL DE CADASTRO
+              </label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="exemplo@email.com"
+                className="h-16 px-6 bg-gray-50 border-2 border-gray-100 rounded-2xl text-lg focus-visible:ring-[#F28020] focus-visible:border-[#F28020]"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
+              />
+            </div>
+
+            <Button type="submit" className="w-full bg-[#F28020] hover:bg-[#D96D10] text-white rounded-full h-16 text-xl font-black shadow-lg shadow-orange-200 uppercase tracking-widest" disabled={loading}>
+              {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              ENVIAR LINK
+            </Button>
+          </form>
+        ) : (
+          <div className="space-y-6 text-center py-4">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto text-green-600">
+              <span className="text-3xl font-bold">✓</span>
+            </div>
+            <div className="space-y-2">
+              <p className="text-xl font-bold text-[#1A202C]">E-mail enviado!</p>
+              <p className="text-gray-500">
+                Se o email <strong>{email}</strong> estiver registrado, você receberá as instruções em instantes.
               </p>
             </div>
-          )}
-
-          <div className="mt-6 pt-6 border-t">
-            <Link href="/login" className="flex items-center justify-center text-sm text-primary hover:underline">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Voltar para Login
-            </Link>
           </div>
-        </CardContent>
-      </Card>
+        )}
+
+        <div className="mt-10 pt-10 border-t border-gray-100">
+          <Link href="/login" className="flex items-center justify-center text-[#F28020] font-bold hover:underline">
+            <ArrowLeft className="w-5 h-5 mr-2" />
+            VOLTAR PARA LOGIN
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
